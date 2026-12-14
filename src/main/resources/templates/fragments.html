@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header class="site-header" th:fragment="header">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">e</span>eShop</a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+        <a th:href="@{/}">Cửa hàng</a>
+        <a th:href="@{/cart}">Giỏ hàng</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Quản trị</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/orders}">Đơn hàng</a>
+        <a sec:authorize="isAnonymous()" th:href="@{/login}">Đăng nhập</a>
+        <form sec:authorize="isAuthenticated()" method="post" th:action="@{/logout}"><button class="link-button">Đăng xuất</button></form>
+    </nav>
+</header>
+<div th:fragment="flash" class="notice" th:if="${message}" th:text="${message}"></div>
+</body></html>

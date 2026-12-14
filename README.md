@@ -20,6 +20,8 @@ Mở `http://localhost:8080`. Trong IntelliJ, mở `pom.xml`, tải Maven projec
 
 ## Các bước tiếp theo
 
+Bước 3 bổ sung đăng ký, đăng nhập bằng session, BCrypt, vai trò `CUSTOMER`/`ADMIN` và CSRF cho form POST. Khi chạy profile `demo`, tài khoản thử là `customer@eshop.test` hoặc `admin@eshop.test`, mật khẩu chung `LocalDemo!234`. Đây là tài khoản local công khai để thử ứng dụng; không bật profile demo khi triển khai. Người đăng ký mới luôn là CUSTOMER, không nhận role từ form.
+
 Bước 2 đã bổ sung entity `Category`/`Product`, migration Flyway, tìm kiếm không phân biệt hoa thường, lọc danh mục, sắp xếp giá và phân trang. Trang chi tiết: `/products/{id}`; API: `/api/products?q=&category=&page=0&sort=name` và `/api/products/{id}`.
 
 Chạy mặc định dùng H2 lưu trong `.data/eshop` và tạo 6 sản phẩm mẫu khi database rỗng. Dữ liệu không mất khi tắt ứng dụng. Bật profile `mariadb` cùng `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` để dùng MariaDB; database phải được tạo trước. Profile `demo` chỉ dành cho chạy thử, không bật khi đưa lên môi trường thật. Test tự dùng H2 trong bộ nhớ, không đụng database đang sử dụng.

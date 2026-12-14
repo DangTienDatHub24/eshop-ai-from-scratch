@@ -7,10 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <header class="site-header">
-        <a class="brand" th:href="@{/}"><span class="brand-mark">e</span>eShop</a>
-        <span class="header-note">Cửa hàng trực tuyến</span>
-    </header>
+    <header th:replace="~{fragments :: header}"></header>
     <main class="container">
         <section class="hero">
             <p class="eyebrow">CHÀO MỪNG ĐẾN ESHOP</p>

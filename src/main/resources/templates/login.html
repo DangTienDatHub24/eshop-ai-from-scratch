@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đăng nhập · eShop</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container"><section class="panel auth-panel">
+    <p class="eyebrow">CHÀO MỪNG TRỞ LẠI</p><h1>Đăng nhập</h1>
+    <p class="error" th:if="${param.error}">Email hoặc mật khẩu chưa đúng.</p>
+    <p class="notice" th:if="${param.registered}">Đăng ký thành công. Bạn có thể đăng nhập.</p>
+    <p class="notice" th:if="${param.logout}">Bạn đã đăng xuất.</p>
+    <form method="post" th:action="@{/login}" class="stack">
+        <label>Email<input type="email" name="username" autocomplete="username" maxlength="120" required></label>
+        <label>Mật khẩu<input type="password" name="password" autocomplete="current-password" required></label>
+        <button>Đăng nhập</button>
+    </form>
+    <p>Chưa có tài khoản? <a class="text-link" th:href="@{/register}">Đăng ký</a></p>
+</section></main></body></html>

@@ -2,7 +2,7 @@
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${product.name}">Sản phẩm</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
 <body>
-<header class="site-header"><a class="brand" th:href="@{/}"><span class="brand-mark">e</span>eShop</a><a th:href="@{/}">← Cửa hàng</a></header>
+<header th:replace="~{fragments :: header}"></header>
 <main class="container detail-grid">
     <div class="product-art">e</div>
     <article class="panel">

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đăng ký · eShop</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container"><section class="panel auth-panel">
+    <p class="eyebrow">TÀI KHOẢN MỚI</p><h1>Đăng ký</h1>
+    <form method="post" th:action="@{/register}" th:object="${registration}" class="stack">
+        <p class="error" th:each="error : ${#fields.allErrors()}" th:text="${error}"></p>
+        <label>Họ tên<input th:field="*{fullName}" autocomplete="name" maxlength="100" required></label>
+        <label>Email<input type="email" th:field="*{email}" autocomplete="email" maxlength="120" required></label>
+        <label>Mật khẩu<input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+        <small>Tối thiểu 8 ký tự, tối đa 72 byte UTF-8.</small><button>Tạo tài khoản</button>
+    </form>
+</section></main></body></html>
