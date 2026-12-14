@@ -52,4 +52,9 @@ class AccountSecurityTest {
         mvc.perform(get("/api/admin/example")).andExpect(status().isUnauthorized());
         mvc.perform(post("/register").param("email", "x@test.example")).andExpect(status().isForbidden());
     }
+    @Test void applicationAndAssistantPageWorkWithoutExternalAiServices() throws Exception {
+        mvc.perform(get("/assistant")).andExpect(status().isOk());
+        mvc.perform(post("/api/assistant").with(user("buyer")).with(csrf()).contentType("application/json").content("{\"message\":\"hello\"}"))
+                .andExpect(status().isServiceUnavailable()).andExpect(jsonPath("$.message").exists());
+    }
 }

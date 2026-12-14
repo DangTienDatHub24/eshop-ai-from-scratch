@@ -3,9 +3,10 @@
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quản trị · eShop</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
 <body><header th:replace="~{fragments :: header}"></header><main class="container"><h1>Quản trị cửa hàng</h1>
 <nav th:replace="~{admin/navigation :: navigation}"></nav>
+<div th:replace="~{fragments :: flash}"></div>
 <div class="stats-grid">
 <section class="panel"><p>Sản phẩm đang bán</p><strong class="price" th:text="${summary.products}"></strong></section>
 <section class="panel"><p>Tổng đơn hàng</p><strong class="price" th:text="${summary.orders}"></strong></section>
 <section class="panel"><p>Đơn chờ xác nhận</p><strong class="price" th:text="${summary.pending}"></strong></section>
 <section class="panel"><p>Doanh thu đơn hoàn thành</p><strong class="price" th:text="${#numbers.formatDecimal(summary.revenue, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></strong></section>
-</div></main></body></html>
+</div><section class="panel" style="margin-top:20px"><h2>Dữ liệu tư vấn AI</h2><p class="muted">Cập nhật chỉ mục sau khi thêm hoặc sửa mô tả sản phẩm.</p><form method="post" th:action="@{/admin/ai/index}"><button>Cập nhật chỉ mục sản phẩm</button></form></section></main></body></html>

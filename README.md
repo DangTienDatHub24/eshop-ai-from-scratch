@@ -1,39 +1,111 @@
-# eShop AI — Xây dựng từng bước
+# eShop AI
 
-Dự án được khởi tạo mới và triển khai tuần tự. Mỗi bước có mã nguồn chạy được, kiểm tra phù hợp và một commit riêng; không nhập nguyên ứng dụng hoàn chỉnh từ ZIP vào commit đầu.
+Ứng dụng mua sắm viết bằng **Java 17, Spring Boot, Thymeleaf và Spring AI**. Project được khởi tạo mới và phát triển lần lượt: khung ứng dụng → catalog → tài khoản → mua hàng → quản trị → trợ lý AI.
 
-## Bước 1 — Khung ứng dụng
+## Chức năng
 
-- Java 17, Spring Boot 3.5.15, Spring MVC và Thymeleaf.
-- Trang chủ `/` và stylesheet responsive.
-- API trạng thái `/api/health`.
-- Kiểm tra khởi động ứng dụng, phản hồi HTTP, render template và tài nguyên CSS.
+| Khách hàng | Quản trị |
+| --- | --- |
+| Tìm kiếm, lọc danh mục, sắp xếp giá, phân trang | Thêm/sửa/ngừng bán sản phẩm, chỉnh tồn kho |
+| Xem sản phẩm, giỏ hàng theo session | Thêm/đổi tên/xóa danh mục trống |
+| Đăng ký và đăng nhập | Xử lý đơn theo luồng trạng thái |
+| Đặt hàng COD, xem lịch sử và hủy đơn đang chờ | Tổng số đơn, đơn chờ và doanh thu đơn hoàn thành |
+| Trợ lý gợi ý sản phẩm khi bật AI | Cập nhật chỉ mục sản phẩm cho RAG |
 
-Chưa cần database hoặc dịch vụ AI để chạy bước này.
+Đây là bản thực hành: thanh toán COD, miễn phí vận chuyển trong demo; chưa tích hợp cổng thanh toán, đơn vị vận chuyển hoặc email. AI tư vấn, không được đặt đơn hay thay đổi dữ liệu.
 
-```text
+## Chạy nhanh trong IntelliJ
+
+1. Mở `pom.xml` thành Maven project, chọn JDK 17 trở lên.
+2. Tải các dependency Maven.
+3. Chạy `com.dangtiendat.eshop.EshopApplication`.
+4. Mở **http://localhost:8080**.
+
+Mặc định dùng H2 lưu tại `.data/eshop` và profile `demo`: không cần cài database hoặc AI để thử cửa hàng. Flyway tự tạo bảng; Hibernate kiểm tra mapping với schema. Dữ liệu còn sau khi tắt ứng dụng.
+
+Tài khoản **chỉ dùng local**, mật khẩu chung `LocalDemo!234`:
+
+| Vai trò | Email |
+| --- | --- |
+| Khách hàng | `customer@eshop.test` |
+| Quản trị | `admin@eshop.test` |
+
+Profile demo tạo 6 sản phẩm khi database trống. **Không bật demo khi triển khai thật**; chưa có cấu hình triển khai production trong repo.
+
+```powershell
 mvn clean test
 mvn spring-boot:run
 ```
 
-Mở `http://localhost:8080`. Trong IntelliJ, mở `pom.xml`, tải Maven project và chạy `com.dangtiendat.eshop.EshopApplication`.
+## MariaDB thay H2
 
-## Các bước tiếp theo
+Tạo database rỗng `eshop`, hoặc dùng Compose. Sao chép `.env.example` thành `.env`, thay các mật khẩu, sau đó:
 
-Bước 5 bổ sung quản trị danh mục, sản phẩm, tồn kho, đơn hàng và dashboard. Sản phẩm chỉ ngừng bán, giữ lịch sử đơn; version chống ghi đè dữ liệu cũ. Danh mục có sản phẩm không được xóa. Đơn chuyển theo luồng `PENDING → CONFIRMED → SHIPPING → COMPLETED`; ADMIN được hủy trước SHIPPING, khách chỉ hủy khi PENDING. Hủy hoàn kho một lần; doanh thu chỉ tính đơn COMPLETED.
+```powershell
+docker compose up -d mariadb
+```
 
-Bước 4 bổ sung giỏ hàng theo session, đặt hàng COD, lưu giá lúc mua, lịch sử/chi tiết đơn riêng từng tài khoản. Checkout chạy trong transaction, khóa sản phẩm theo thứ tự ID, kiểm tra lại tồn kho, chống gửi lại cùng yêu cầu. Không nhận tổng tiền từ trình duyệt. Test tích hợp kiểm tra rollback toàn đơn, gửi đơn hai lần và hai khách tranh mua sản phẩm cuối cùng.
+Trong IntelliJ Run Configuration, đặt **Active profiles** = `mariadb` và environment variables:
 
-Bước 3 bổ sung đăng ký, đăng nhập bằng session, BCrypt, vai trò `CUSTOMER`/`ADMIN` và CSRF cho form POST. Khi chạy profile `demo`, tài khoản thử là `customer@eshop.test` hoặc `admin@eshop.test`, mật khẩu chung `LocalDemo!234`. Đây là tài khoản local công khai để thử ứng dụng; không bật profile demo khi triển khai. Người đăng ký mới luôn là CUSTOMER, không nhận role từ form.
+```text
+DB_URL=jdbc:mariadb://localhost:3306/eshop
+DB_USERNAME=eshop
+DB_PASSWORD=<mật khẩu đã đặt>
+```
 
-Bước 2 đã bổ sung entity `Category`/`Product`, migration Flyway, tìm kiếm không phân biệt hoa thường, lọc danh mục, sắp xếp giá và phân trang. Trang chi tiết: `/products/{id}`; API: `/api/products?q=&category=&page=0&sort=name` và `/api/products/{id}`.
+Spring Boot **không tự đọc `.env`**; Compose đọc file đó, còn ứng dụng cần biến môi trường trong Run Configuration hoặc shell. Chỉ bật thêm `demo` nếu muốn dữ liệu thử: `mariadb,demo`.
 
-Chạy mặc định dùng H2 lưu trong `.data/eshop` và tạo 6 sản phẩm mẫu khi database rỗng. Dữ liệu không mất khi tắt ứng dụng. Bật profile `mariadb` cùng `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` để dùng MariaDB; database phải được tạo trước. Profile `demo` chỉ dành cho chạy thử, không bật khi đưa lên môi trường thật. Test tự dùng H2 trong bộ nhớ, không đụng database đang sử dụng.
+## Bật trợ lý AI
 
-1. Database, danh mục và sản phẩm.
-2. Đăng ký, đăng nhập và phân quyền.
-3. Giỏ hàng, đặt hàng và quản lý tồn kho.
-4. Trang quản trị và API.
-5. Trợ lý mua sắm với Ollama, RAG và pgvector.
+AI dùng **Ollama local** và **PostgreSQL có extension pgvector**; không dùng API key OpenAI. Database vector độc lập với database bán hàng.
 
-Các mục trong lộ trình chưa được xem là đã hoàn thành. Ý tưởng và phạm vi chức năng tham khảo đề tài eShop; phần triển khai trong repository này được thực hiện mới theo từng bước.
+1. Cài/chạy Ollama, tải model:
+
+   ```powershell
+   ollama pull llama3.2
+   ollama pull nomic-embed-text
+   ```
+
+2. Điền `VECTOR_DB_PASSWORD` trong `.env`, chạy PostgreSQL pgvector:
+
+   ```powershell
+   docker compose --profile ai up -d vectors
+   ```
+
+3. Trong IntelliJ chọn profile `demo,ai` để thử với H2, hoặc `mariadb,demo,ai` để thử với MariaDB. Điền các biến `VECTOR_DB_*`, `OLLAMA_*` theo `.env.example`. Embedding `nomic-embed-text` dùng **768 chiều**; thay model phải chỉnh dimensions và tạo bảng vector tương ứng.
+4. Đăng nhập ADMIN → **Quản trị → Cập nhật chỉ mục sản phẩm**.
+5. Đăng nhập khách hàng → **Trợ lý AI**. Thử: “Gợi ý đồ dùng cho góc học tập dưới 300.000 đồng”.
+
+Luồng RAG: câu hỏi → embedding → tìm sản phẩm trong pgvector → đọc lại giá/tồn kho/trạng thái từ database bán hàng → đưa dữ liệu vào prompt → Ollama trả lời. Model có thêm tool chỉ đọc catalog. Chỉ mục hỗ trợ tối đa 1.000 sản phẩm trong bản demo, upsert theo ID ổn định; sản phẩm ngừng bán bị loại khi đọc lại dữ liệu. Khi đổi mô tả, ADMIN cập nhật lại chỉ mục. Câu hỏi tối đa 350 ký tự, 12 lần/phút/session. Mỗi câu hỏi độc lập, chưa lưu lịch sử hội thoại.
+
+## Kiểm tra
+
+`mvn test` chạy **25 bài kiểm tra**, không cần MariaDB, Ollama hoặc pgvector:
+
+- Catalog: truy vấn thật trên H2, lọc, sắp xếp và render Thymeleaf.
+- Tài khoản: BCrypt, đăng nhập, quyền ADMIN và CSRF qua filter thật.
+- Đơn hàng: giá từ database, gửi lặp, rollback, hai khách tranh mua món cuối, quyền sở hữu, hủy và hoàn kho đúng một lần.
+- Quản trị: validation, version chống sửa đè, quy tắc danh mục và trạng thái đơn.
+- AI: kiểm tra HTTP, RAG, metadata, nguồn dữ liệu mới nhất, giới hạn đầu vào và tần suất; model/vector store được mock.
+
+**Chưa kiểm thử AI với Ollama/model thật và pgvector đang chạy; chưa kiểm thử trên MariaDB thật.** Test H2 và mock không thay thế những lần chạy đó.
+
+## Cấu trúc
+
+```text
+com.dangtiendat.eshop
+├── account       # Tài khoản, đăng ký, dữ liệu đăng nhập
+├── catalog       # Danh mục, sản phẩm, tìm kiếm và API đọc
+├── cart          # Giỏ hàng trong session
+├── order         # Checkout, đơn hàng, trạng thái và tồn kho
+├── admin         # Giao diện quản trị
+├── ai            # Spring AI, RAG, pgvector và tool chỉ đọc
+├── config        # Security và dữ liệu demo
+└── controller    # Trang chủ, trang sản phẩm và health API
+```
+
+Database: `categories → products → order_items ← shop_orders ← app_users`. Một danh mục có nhiều sản phẩm; một tài khoản có nhiều đơn; một đơn có nhiều dòng hàng. Dòng hàng giữ tên/đơn giá lúc mua. Ngừng bán giữ sản phẩm và lịch sử đơn.
+
+Session cookie HttpOnly + SameSite Lax, CSRF giữ bật, mật khẩu BCrypt. Checkout lấy giá từ database và khóa sản phẩm theo ID tăng dần trong transaction; request key chống tạo đơn lặp. Đơn hoàn thành mới tính doanh thu.
+
+Xem [hướng dẫn học theo từng bước](docs/LEARNING.md) và lịch sử commit để theo dõi phần được thêm ở mỗi mốc. Phạm vi đề tài tham khảo ứng dụng eShop được cung cấp; repo này triển khai mới theo từng bước, không nhập nguyên ZIP làm commit nền.

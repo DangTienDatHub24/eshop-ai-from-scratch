@@ -8,6 +8,8 @@ import jakarta.persistence.LockModeType;
 import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
+    @EntityGraph(attributePaths = "category")
+    java.util.List<Product> findByActiveTrueOrderByIdAsc(Pageable pageable);
     boolean existsByCategoryId(Long categoryId);
     long countByActiveTrue();
     @Lock(LockModeType.PESSIMISTIC_WRITE)

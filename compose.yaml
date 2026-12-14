@@ -1,0 +1,26 @@
+services:
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: eshop
+      MARIADB_USER: ${DB_USERNAME:-eshop}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - business_data:/var/lib/mysql
+  vectors:
+    image: pgvector/pgvector:pg16
+    profiles: [ai]
+    environment:
+      POSTGRES_DB: eshop_vectors
+      POSTGRES_USER: ${VECTOR_DB_USERNAME:-eshop}
+      POSTGRES_PASSWORD: ${VECTOR_DB_PASSWORD:?Set VECTOR_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - vector_data:/var/lib/postgresql/data
+volumes:
+  business_data:
+  vector_data:

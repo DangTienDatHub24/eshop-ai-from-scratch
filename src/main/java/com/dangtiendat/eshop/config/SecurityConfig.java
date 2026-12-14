@@ -20,7 +20,7 @@ public class SecurityConfig {
         return http.authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/css/**", "/js/**", "/favicon.ico", "/login", "/register").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/", "/products/**", "/api/products/**", "/api/health").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/", "/products/**", "/api/products/**", "/api/health", "/assistant").permitAll()
                         .requestMatchers("/admin/**", "/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/cart/**").permitAll()
                         .anyRequest().authenticated())

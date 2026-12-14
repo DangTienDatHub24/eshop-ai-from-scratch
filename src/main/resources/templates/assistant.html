@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" th:content="${_csrf.token}"><meta name="csrf-header" th:content="${_csrf.headerName}"><title>Trợ lý mua sắm · eShop</title><link rel="stylesheet" th:href="@{/css/style.css}"><script th:src="@{/js/assistant.js}" defer></script></head>
+<body><header th:replace="~{fragments :: header}"></header><main class="container"><section class="hero"><p class="eyebrow">MUA SẮM CÙNG ESHOP</p><h1>Bạn cần gợi ý gì?</h1><p class="hero-description">Mô tả nhu cầu, ngân sách hoặc món đồ bạn đang tìm. Mình sẽ gợi ý từ sản phẩm của cửa hàng.</p></section>
+<section class="panel" style="margin-top:24px"><p class="notice" th:unless="${enabled}">Trợ lý AI hiện chưa sẵn sàng. Bạn vẫn có thể tìm sản phẩm trong cửa hàng.</p>
+<p sec:authorize="isAnonymous()"><a class="text-link" th:href="@{/login}">Đăng nhập</a> để trò chuyện với trợ lý.</p>
+<form id="assistant-form" sec:authorize="isAuthenticated()" th:if="${enabled}" class="stack" th:action="@{/api/assistant}"><label>Câu hỏi của bạn<textarea id="question" name="message" rows="3" th:maxlength="${maxLength}" placeholder="Ví dụ: Mình cần đồ dùng cho góc học tập, khoảng 300.000 đồng." required></textarea></label><button id="ask-button">Gửi câu hỏi</button></form>
+<div id="assistant-answer" role="status" aria-live="polite" class="assistant-answer"></div><div id="assistant-sources" class="product-grid"></div><p class="muted">Thông tin tư vấn chỉ để tham khảo. Kiểm tra sản phẩm và xác nhận trên trang đặt hàng trước khi mua.</p>
+</section></main></body></html>
