@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Giỏ hàng · eShop</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main class="container"><h1>Giỏ hàng</h1>
+<div th:replace="~{fragments :: flash}"></div>
+<section class="panel"><p th:if="${cart.lines.empty}">Giỏ hàng đang trống. <a class="text-link" th:href="@{/}">Khám phá sản phẩm</a></p>
+<div class="cart-row" th:each="line : ${cart.lines}">
+    <div><a th:href="@{/products/{id}(id=${line.id})}" th:text="${line.name}">Sản phẩm</a><p class="error" th:unless="${line.available}">Tạm hết hàng hoặc vượt tồn kho. Hãy giảm số lượng hoặc xóa.</p></div>
+    <form method="post" th:action="@{/cart/update/{id}(id=${line.id})}" class="inline-form">
+        <input type="number" name="quantity" min="0" max="99" th:value="${line.quantity}" aria-label="Số lượng"><button>Cập nhật</button>
+    </form>
+    <strong th:text="${#numbers.formatDecimal(line.subtotal, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></strong>
+    <form method="post" th:action="@{/cart/update/{id}(id=${line.id})}"><input type="hidden" name="quantity" value="0"><button class="link-button">Xóa</button></form>
+</div>
+<p class="price" th:text="'Tổng cộng: ' + ${#numbers.formatDecimal(cart.total, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></p>
+<a class="button" th:if="${cart.canCheckout}" th:href="@{/checkout}">Tiến hành đặt hàng →</a>
+<p class="muted">Giá và tồn kho được kiểm tra lại khi đặt hàng.</p>
+</section></main></body></html>

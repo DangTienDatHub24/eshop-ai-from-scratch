@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đặt hàng · eShop</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main class="container"><h1>Đặt hàng</h1><div class="detail-grid">
+<form method="post" th:action="@{/checkout}" th:object="${request}" class="panel stack">
+    <p class="error" th:each="error : ${#fields.allErrors()}" th:text="${error}"></p>
+    <input type="hidden" th:field="*{requestKey}">
+    <label>Người nhận<input th:field="*{recipient}" autocomplete="name" maxlength="100" required></label>
+    <label>Số điện thoại<input th:field="*{phone}" autocomplete="tel" maxlength="20" required></label>
+    <label>Địa chỉ giao hàng<textarea th:field="*{address}" autocomplete="street-address" minlength="10" maxlength="500" required></textarea></label>
+    <p>Thanh toán khi nhận hàng (COD). Phí giao hàng: miễn phí trong bản demo.</p>
+    <button th:disabled="${!cart.canCheckout}">Xác nhận đặt hàng</button>
+</form>
+<section class="panel"><h2>Đơn hàng của bạn</h2><p th:each="line : ${cart.lines}" th:text="${line.name} + ' × ' + ${line.quantity}"></p><p class="price" th:text="${#numbers.formatDecimal(cart.total, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></p><a class="text-link" th:href="@{/cart}">Chỉnh sửa giỏ hàng</a></section>
+</div></main></body></html>

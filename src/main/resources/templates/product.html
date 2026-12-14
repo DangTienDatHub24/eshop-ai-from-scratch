@@ -11,6 +11,10 @@
         <p class="price" th:text="${#numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA')} + ' ₫'">0 ₫</p>
         <p th:text="${product.description}">Mô tả</p>
         <p class="muted" th:text="${product.stock > 0 ? 'Còn ' + product.stock + ' sản phẩm' : 'Tạm hết hàng'}">Tồn kho</p>
+        <form method="post" th:action="@{/cart/add/{id}(id=${product.id})}" class="inline-form">
+            <input type="number" name="quantity" value="1" min="1" th:max="${T(java.lang.Math).min(product.stock, 99)}" aria-label="Số lượng" required>
+            <button th:disabled="${product.stock == 0}">Thêm vào giỏ hàng</button>
+        </form>
     </article>
 </main>
 </body></html>

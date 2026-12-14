@@ -40,4 +40,12 @@ public class Product {
     public boolean isActive() { return active; }
     public Long getVersion() { return version; }
     public Category getCategory() { return category; }
+    public void decreaseStock(int quantity) {
+        if (quantity < 1 || stock < quantity) throw new IllegalArgumentException("Insufficient stock");
+        stock -= quantity;
+    }
+    public void restoreStock(int quantity) {
+        if (quantity < 1) throw new IllegalArgumentException("Invalid quantity");
+        stock = Math.addExact(stock, quantity);
+    }
 }

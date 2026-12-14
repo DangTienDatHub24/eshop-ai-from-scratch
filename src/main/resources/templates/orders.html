@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đơn hàng · eShop</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main class="container"><h1>Đơn hàng của tôi</h1>
+<section class="panel"><p th:if="${orders.empty}">Bạn chưa có đơn hàng.</p><a class="cart-row" th:each="order : ${orders.content}" th:href="@{/orders/{id}(id=${order.id})}"><strong th:text="'Đơn #' + ${order.id}"></strong><span th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></span><span th:text="${order.status.label}"></span><strong th:text="${#numbers.formatDecimal(order.total, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></strong></a></section>
+<nav class="pagination"><a th:if="${orders.hasPrevious()}" th:href="@{/orders(page=${orders.number - 1})}">← Trang trước</a><a th:if="${orders.hasNext()}" th:href="@{/orders(page=${orders.number + 1})}">Trang sau →</a></nav>
+</main></body></html>

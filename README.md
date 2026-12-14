@@ -20,6 +20,8 @@ Mở `http://localhost:8080`. Trong IntelliJ, mở `pom.xml`, tải Maven projec
 
 ## Các bước tiếp theo
 
+Bước 4 bổ sung giỏ hàng theo session, đặt hàng COD, lưu giá lúc mua, lịch sử/chi tiết đơn riêng từng tài khoản. Checkout chạy trong transaction, khóa sản phẩm theo thứ tự ID, kiểm tra lại tồn kho, chống gửi lại cùng yêu cầu. Không nhận tổng tiền từ trình duyệt. Test tích hợp kiểm tra rollback toàn đơn, gửi đơn hai lần và hai khách tranh mua sản phẩm cuối cùng.
+
 Bước 3 bổ sung đăng ký, đăng nhập bằng session, BCrypt, vai trò `CUSTOMER`/`ADMIN` và CSRF cho form POST. Khi chạy profile `demo`, tài khoản thử là `customer@eshop.test` hoặc `admin@eshop.test`, mật khẩu chung `LocalDemo!234`. Đây là tài khoản local công khai để thử ứng dụng; không bật profile demo khi triển khai. Người đăng ký mới luôn là CUSTOMER, không nhận role từ form.
 
 Bước 2 đã bổ sung entity `Category`/`Product`, migration Flyway, tìm kiếm không phân biệt hoa thường, lọc danh mục, sắp xếp giá và phân trang. Trang chi tiết: `/products/{id}`; API: `/api/products?q=&category=&page=0&sort=name` và `/api/products/{id}`.
