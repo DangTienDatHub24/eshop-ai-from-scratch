@@ -20,6 +20,10 @@ Mở `http://localhost:8080`. Trong IntelliJ, mở `pom.xml`, tải Maven projec
 
 ## Các bước tiếp theo
 
+Bước 2 đã bổ sung entity `Category`/`Product`, migration Flyway, tìm kiếm không phân biệt hoa thường, lọc danh mục, sắp xếp giá và phân trang. Trang chi tiết: `/products/{id}`; API: `/api/products?q=&category=&page=0&sort=name` và `/api/products/{id}`.
+
+Chạy mặc định dùng H2 lưu trong `.data/eshop` và tạo 6 sản phẩm mẫu khi database rỗng. Dữ liệu không mất khi tắt ứng dụng. Bật profile `mariadb` cùng `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` để dùng MariaDB; database phải được tạo trước. Profile `demo` chỉ dành cho chạy thử, không bật khi đưa lên môi trường thật. Test tự dùng H2 trong bộ nhớ, không đụng database đang sử dụng.
+
 1. Database, danh mục và sản phẩm.
 2. Đăng ký, đăng nhập và phân quyền.
 3. Giỏ hàng, đặt hàng và quản lý tồn kho.

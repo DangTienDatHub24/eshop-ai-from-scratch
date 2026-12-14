@@ -22,7 +22,34 @@
                 <h2 id="catalog-title">Danh mục sản phẩm</h2>
                 <span>eShop</span>
             </div>
-            <div class="empty-state">
+            <form class="filters" method="get" th:action="@{/}">
+                <input name="q" aria-label="Tìm sản phẩm" placeholder="Bạn đang tìm gì?" th:value="${q}" maxlength="100">
+                <select name="category" aria-label="Danh mục">
+                    <option value="">Tất cả danh mục</option>
+                    <option th:each="item : ${categories}" th:value="${item.id}" th:text="${item.name}" th:selected="${category == item.id}"></option>
+                </select>
+                <select name="sort" aria-label="Sắp xếp">
+                    <option value="name" th:selected="${sort == 'name'}">Tên A–Z</option>
+                    <option value="price-asc" th:selected="${sort == 'price-asc'}">Giá tăng dần</option>
+                    <option value="price-desc" th:selected="${sort == 'price-desc'}">Giá giảm dần</option>
+                </select>
+                <button type="submit">Tìm kiếm</button>
+            </form>
+            <div class="product-grid">
+                <a class="product-card" th:each="product : ${products.content}" th:href="@{/products/{id}(id=${product.id})}">
+                    <div class="product-art" aria-hidden="true">e</div>
+                    <p class="eyebrow" th:text="${product.categoryName}">Danh mục</p>
+                    <h3 th:text="${product.name}">Tên</h3>
+                    <p class="price" th:text="${#numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA')} + ' ₫'">Giá</p>
+                    <small th:text="${product.stock > 0 ? 'Còn hàng' : 'Tạm hết hàng'}">Tồn kho</small>
+                </a>
+            </div>
+            <nav class="pagination" aria-label="Phân trang" th:if="${products.totalPages > 1}">
+                <a th:if="${products.hasPrevious()}" th:href="@{/(q=${q},category=${category},sort=${sort},page=${products.number - 1})}">← Trang trước</a>
+                <span th:text="${products.number + 1} + ' / ' + ${products.totalPages}">Trang</span>
+                <a th:if="${products.hasNext()}" th:href="@{/(q=${q},category=${category},sort=${sort},page=${products.number + 1})}">Trang sau →</a>
+            </nav>
+            <div class="empty-state" th:if="${products.empty}">
                 <span class="empty-icon" aria-hidden="true">＋</span>
                 <h3>Sản phẩm đang được cập nhật</h3>
                 <p>Hẹn gặp bạn với những sản phẩm mới.</p>

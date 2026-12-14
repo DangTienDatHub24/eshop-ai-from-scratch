@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${product.name}">Sản phẩm</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header class="site-header"><a class="brand" th:href="@{/}"><span class="brand-mark">e</span>eShop</a><a th:href="@{/}">← Cửa hàng</a></header>
+<main class="container detail-grid">
+    <div class="product-art">e</div>
+    <article class="panel">
+        <p class="eyebrow" th:text="${product.categoryName}">Danh mục</p>
+        <h1 th:text="${product.name}">Sản phẩm</h1>
+        <p class="price" th:text="${#numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA')} + ' ₫'">0 ₫</p>
+        <p th:text="${product.description}">Mô tả</p>
+        <p class="muted" th:text="${product.stock > 0 ? 'Còn ' + product.stock + ' sản phẩm' : 'Tạm hết hàng'}">Tồn kho</p>
+    </article>
+</main>
+</body></html>
