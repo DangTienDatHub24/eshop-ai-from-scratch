@@ -9,7 +9,7 @@
 | 3. Tài khoản | `7498632` | `SecurityConfig`, `AccountController`, `AccountService`, `AppUser` | Đăng ký, đăng nhập; CUSTOMER mở `/admin` phải 403 |
 | 4. Mua hàng | `ad3da68` | `product.html` → `CartController` → `OrderController` → `OrderService` | Thêm 2 sản phẩm, đặt COD, kiểm tra tồn kho giảm 2 |
 | 5. Quản trị | `477ff04` | `AdminController`, `AdminCatalogService`, `OrderService.transition` | Hủy đơn và kiểm tra hoàn kho; không nhảy thẳng PENDING → COMPLETED |
-| 6. AI | Xem commit `feat: add optional Ollama shopping assistant with RAG` | `assistant.js` → `AiController` → `AiShoppingService` → `CatalogIndex` → `CatalogSnapshots` | Khi chưa bật AI, cửa hàng vẫn chạy; khi bật đủ dịch vụ, index rồi hỏi |
+| 6. AI | `e64b5a8` | `assistant.js` → `AiController` → `AiShoppingService` → `CatalogIndex` → `CatalogSnapshots` | Khi chưa bật AI, cửa hàng vẫn chạy; khi bật đủ dịch vụ, index rồi hỏi |
 
 ## Các lớp đáng hiểu trước
 

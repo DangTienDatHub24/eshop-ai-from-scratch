@@ -2,6 +2,10 @@
 
 Ứng dụng mua sắm viết bằng **Java 17, Spring Boot, Thymeleaf và Spring AI**. Project được khởi tạo mới và phát triển lần lượt: khung ứng dụng → catalog → tài khoản → mua hàng → quản trị → trợ lý AI.
 
+![Giao diện cửa hàng](docs/images/storefront-desktop.png)
+
+[Xem giao diện điện thoại](docs/images/storefront-mobile.png) · [Giỏ hàng](docs/images/cart-desktop.png) · [Đặt hàng](docs/images/checkout-desktop.png) · [Quản trị](docs/images/admin-desktop.png)
+
 ## Chức năng
 
 | Khách hàng | Quản trị |
@@ -33,9 +37,11 @@ Tài khoản **chỉ dùng local**, mật khẩu chung `LocalDemo!234`:
 Profile demo tạo 6 sản phẩm khi database trống. **Không bật demo khi triển khai thật**; chưa có cấu hình triển khai production trong repo.
 
 ```powershell
-mvn clean test
-mvn spring-boot:run
+.\mvnw.cmd clean test
+.\mvnw.cmd spring-boot:run
 ```
+
+macOS/Linux dùng `./mvnw`. Wrapper tự tải Maven 3.9.16 ở lần đầu, cần Internet. Vẫn có thể dùng `mvn` nếu đã cài Maven.
 
 ## MariaDB thay H2
 
@@ -80,7 +86,7 @@ Luồng RAG: câu hỏi → embedding → tìm sản phẩm trong pgvector → �
 
 ## Kiểm tra
 
-`mvn test` chạy **25 bài kiểm tra**, không cần MariaDB, Ollama hoặc pgvector:
+`.\mvnw.cmd test` chạy **25 bài kiểm tra**, không cần MariaDB, Ollama hoặc pgvector:
 
 - Catalog: truy vấn thật trên H2, lọc, sắp xếp và render Thymeleaf.
 - Tài khoản: BCrypt, đăng nhập, quyền ADMIN và CSRF qua filter thật.
@@ -89,6 +95,8 @@ Luồng RAG: câu hỏi → embedding → tìm sản phẩm trong pgvector → �
 - AI: kiểm tra HTTP, RAG, metadata, nguồn dữ liệu mới nhất, giới hạn đầu vào và tần suất; model/vector store được mock.
 
 **Chưa kiểm thử AI với Ollama/model thật và pgvector đang chạy; chưa kiểm thử trên MariaDB thật.** Test H2 và mock không thay thế những lần chạy đó.
+
+Đã chạy thêm bản JAR trên Chrome với database demo riêng: thêm giỏ khi chưa đăng nhập → đăng nhập giữ giỏ → đặt COD → tồn kho giảm → hủy → tồn kho hoàn lại; kiểm tra trang quản trị và giao diện 390 px không tràn ngang. Ảnh phía trên được chụp từ bản chạy này. Xem [phạm vi kiểm tra](docs/TESTING.md).
 
 ## Cấu trúc
 
