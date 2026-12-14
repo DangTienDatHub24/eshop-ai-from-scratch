@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: eshop-ai
+  thymeleaf:
+    cache: false
+
+server:
+  port: ${PORT:8080}

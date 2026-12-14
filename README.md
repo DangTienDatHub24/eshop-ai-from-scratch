@@ -1,0 +1,29 @@
+# eShop AI — Xây dựng từng bước
+
+Dự án được khởi tạo mới và triển khai tuần tự. Mỗi bước có mã nguồn chạy được, kiểm tra phù hợp và một commit riêng; không nhập nguyên ứng dụng hoàn chỉnh từ ZIP vào commit đầu.
+
+## Bước 1 — Khung ứng dụng
+
+- Java 17, Spring Boot 3.5.15, Spring MVC và Thymeleaf.
+- Trang chủ `/` và stylesheet responsive.
+- API trạng thái `/api/health`.
+- Kiểm tra khởi động ứng dụng, phản hồi HTTP, render template và tài nguyên CSS.
+
+Chưa cần database hoặc dịch vụ AI để chạy bước này.
+
+```text
+mvn clean test
+mvn spring-boot:run
+```
+
+Mở `http://localhost:8080`. Trong IntelliJ, mở `pom.xml`, tải Maven project và chạy `com.dangtiendat.eshop.EshopApplication`.
+
+## Các bước tiếp theo
+
+1. Database, danh mục và sản phẩm.
+2. Đăng ký, đăng nhập và phân quyền.
+3. Giỏ hàng, đặt hàng và quản lý tồn kho.
+4. Trang quản trị và API.
+5. Trợ lý mua sắm với Ollama, RAG và pgvector.
+
+Các mục trong lộ trình chưa được xem là đã hoàn thành. Ý tưởng và phạm vi chức năng tham khảo đề tài eShop; phần triển khai trong repository này được thực hiện mới theo từng bước.

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eShop — Cửa hàng trực tuyến</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" th:href="@{/}"><span class="brand-mark">e</span>eShop</a>
+        <span class="header-note">Cửa hàng trực tuyến</span>
+    </header>
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">CHÀO MỪNG ĐẾN ESHOP</p>
+            <h1>Khám phá những lựa chọn<br>phù hợp với bạn.</h1>
+            <p class="hero-description">Một không gian mua sắm đơn giản cho những nhu cầu mỗi ngày.</p>
+        </section>
+        <section class="catalog" aria-labelledby="catalog-title">
+            <div class="section-heading">
+                <h2 id="catalog-title">Danh mục sản phẩm</h2>
+                <span>eShop</span>
+            </div>
+            <div class="empty-state">
+                <span class="empty-icon" aria-hidden="true">＋</span>
+                <h3>Sản phẩm đang được cập nhật</h3>
+                <p>Hẹn gặp bạn với những sản phẩm mới.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">eShop · Mua sắm mỗi ngày</footer>
+</body>
+</html>

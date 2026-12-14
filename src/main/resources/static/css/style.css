@@ -1,0 +1,34 @@
+:root {
+    --ink: #172b35;
+    --muted: #6b7c83;
+    --accent: #106c5f;
+    --line: #e2e9e6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fafcfb; font-family: "Segoe UI", Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.site-header { max-width: 1120px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 750; }
+.brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: white; background: var(--accent); }
+.header-note, .hero-description, .empty-state p { color: var(--muted); }
+.header-note { font-size: 13px; }
+.container { max-width: 1120px; margin: auto; padding: 0 24px 64px; }
+.hero { margin-top: 18px; padding: 64px 48px; border-radius: 20px; background: #edf5f0; }
+.eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+h1 { margin: 20px 0; font-size: clamp(30px, 4.5vw, 50px); line-height: 1.2; letter-spacing: -1.5px; }
+.hero-description { max-width: 460px; line-height: 1.7; }
+.catalog { margin-top: 40px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; }
+.section-heading h2 { font-size: 22px; }
+.section-heading span { color: var(--muted); font-size: 12px; }
+.empty-state { margin-top: 12px; padding: 42px 20px; text-align: center; background: white; border: 1px solid var(--line); border-radius: 16px; }
+.empty-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--accent); background: #edf5f0; font-size: 26px; }
+.empty-state h3 { margin: 16px 0 8px; font-size: 17px; }
+.empty-state p { font-size: 14px; }
+.site-footer { padding: 24px; text-align: center; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+@media (max-width: 600px) {
+    .site-header { padding: 20px; }
+    .container { padding: 0 16px 40px; }
+    .hero { padding: 36px 24px; }
+    .header-note { display: none; }
+}
