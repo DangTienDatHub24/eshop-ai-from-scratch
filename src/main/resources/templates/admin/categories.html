@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Danh mục · Quản trị</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main class="container"><h1>Danh mục</h1><nav th:replace="~{admin/navigation :: navigation}"></nav><div th:replace="~{fragments :: flash}"></div>
+<section class="panel"><form class="inline-form" method="post" th:action="@{/admin/categories}" th:object="${category}"><label>Tên mới<input th:field="*{name}" maxlength="100" required></label><button>Thêm danh mục</button></form>
+<p class="error" th:each="error : ${#fields.errors('category.*')}" th:text="${error}"></p>
+<div class="cart-row" th:each="item : ${categories}">
+    <form class="inline-form" method="post" th:action="@{/admin/categories/{id}(id=${item.id})}"><input name="name" th:value="${item.name}" maxlength="100" required aria-label="Tên danh mục"><button>Đổi tên</button></form>
+    <form method="post" th:action="@{/admin/categories/{id}/delete(id=${item.id})}"><button class="link-button">Xóa danh mục trống</button></form>
+</div></section></main></body></html>

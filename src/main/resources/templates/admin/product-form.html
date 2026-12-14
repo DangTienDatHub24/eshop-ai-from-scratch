@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chỉnh sửa sản phẩm</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main class="container"><h1 th:text="${productId == null ? 'Thêm sản phẩm' : 'Chỉnh sửa sản phẩm'}"></h1><nav th:replace="~{admin/navigation :: navigation}"></nav>
+<form class="panel stack" method="post" th:action="${productId == null} ? @{/admin/products} : @{/admin/products/{id}(id=${productId})}" th:object="${product}">
+    <p class="error" th:each="error : ${#fields.allErrors()}" th:text="${error}"></p><input type="hidden" th:field="*{version}">
+    <label>Tên<input th:field="*{name}" maxlength="200" required></label>
+    <label>Mô tả<textarea th:field="*{description}" maxlength="2000" required></textarea></label>
+    <label>Giá (VND)<input type="number" th:field="*{price}" min="0" max="9999999999.99" step="0.01" required></label>
+    <label>Tồn kho<input type="number" th:field="*{stock}" min="0" max="1000000" required></label>
+    <label>Danh mục<select th:field="*{categoryId}" required><option value="">Chọn danh mục</option><option th:each="item : ${categories}" th:value="${item.id}" th:text="${item.name}"></option></select></label>
+    <label class="checkbox"><input type="checkbox" th:field="*{active}"> Đang bán</label><button>Lưu sản phẩm</button>
+</form></main></body></html>

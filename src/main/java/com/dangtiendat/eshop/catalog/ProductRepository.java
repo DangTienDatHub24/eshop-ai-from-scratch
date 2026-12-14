@@ -8,6 +8,8 @@ import jakarta.persistence.LockModeType;
 import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
+    boolean existsByCategoryId(Long categoryId);
+    long countByActiveTrue();
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT p FROM Product p WHERE p.id = :id")
     Optional<Product> findLocked(@Param("id") Long id);

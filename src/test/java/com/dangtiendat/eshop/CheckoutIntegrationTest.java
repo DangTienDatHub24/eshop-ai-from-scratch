@@ -101,4 +101,27 @@ class CheckoutIntegrationTest {
                 .isInstanceOf(ResponseStatusException.class);
         assertThat(orders.count()).isZero();
     }
+
+    @Test void cancellationRestoresStockExactlyOnceAndDoesNotExposeOtherCustomersOrders() {
+        Long id = service.place("buyer@test.example", request(), Map.of(product.getId(), 3));
+        assertThatThrownBy(() -> service.cancelMine("other@test.example", id)).isInstanceOf(ResponseStatusException.class);
+        service.cancelMine("buyer@test.example", id);
+        service.cancelMine("buyer@test.example", id);
+        assertThat(products.findById(product.getId()).orElseThrow().getStock()).isEqualTo(10);
+        assertThat(orders.findById(id).orElseThrow().getStatus()).isEqualTo(OrderStatus.CANCELLED);
+        assertThatThrownBy(() -> service.changeStatus(id, OrderStatus.CONFIRMED)).isInstanceOf(ResponseStatusException.class);
+    }
+
+    @Test void orderStateMachineAndRevenueOnlyCountCompletedOrders() throws Exception {
+        Long id = service.place("buyer@test.example", request(), Map.of(product.getId(), 2));
+        assertThat(orders.completedRevenue()).isEqualByComparingTo("0");
+        assertThatThrownBy(() -> service.changeStatus(id, OrderStatus.COMPLETED)).isInstanceOf(ResponseStatusException.class);
+        service.changeStatus(id, OrderStatus.CONFIRMED);
+        assertThatThrownBy(() -> service.cancelMine("buyer@test.example", id)).isInstanceOf(ResponseStatusException.class);
+        service.changeStatus(id, OrderStatus.SHIPPING);
+        assertThatThrownBy(() -> service.changeStatus(id, OrderStatus.CANCELLED)).isInstanceOf(ResponseStatusException.class);
+        service.changeStatus(id, OrderStatus.COMPLETED);
+        assertThat(orders.completedRevenue()).isEqualByComparingTo("80000");
+        mvc.perform(get("/admin/orders").with(user("admin").roles("ADMIN"))).andExpect(status().isOk());
+    }
 }

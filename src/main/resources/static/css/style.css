@@ -56,6 +56,9 @@ label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
 .cart-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .inline-form { display: flex; align-items: center; gap: 10px; }
 .inline-form input[type=number] { width: 76px; }
+.admin-nav { display: flex; flex-wrap: wrap; gap: 20px; padding: 16px 0; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.checkbox { display: flex; align-items: center; }
 @media (max-width: 600px) {
     .product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
     .product-card { padding: 14px; }

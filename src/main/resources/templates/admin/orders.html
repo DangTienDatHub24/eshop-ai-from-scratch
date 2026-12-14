@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đơn hàng · Quản trị</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main class="container"><h1>Đơn hàng</h1><nav th:replace="~{admin/navigation :: navigation}"></nav><div th:replace="~{fragments :: flash}"></div>
+<p class="muted">Chờ xác nhận → Đã xác nhận → Đang giao → Hoàn thành. Chỉ hủy trước khi giao hàng.</p>
+<section class="panel" th:each="order : ${orders.content}" style="margin-bottom:20px"><h2 th:text="'Đơn #' + ${order.id} + ' · ' + ${order.status.label}"></h2>
+<p th:text="${order.recipient} + ' · ' + ${order.phone}"></p><p th:text="${order.address}"></p>
+<p th:each="line : ${order.items}" th:text="${line.name} + ' × ' + ${line.quantity}"></p>
+<p class="price" th:text="${#numbers.formatDecimal(order.total, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></p>
+<form class="inline-form" method="post" th:action="@{/admin/orders/{id}/status(id=${order.id})}"><select name="status" aria-label="Trạng thái mới"><option th:each="item : ${statuses}" th:value="${item}" th:text="${item.label}" th:selected="${item == order.status}"></option></select><button>Cập nhật</button></form>
+</section><p th:if="${orders.empty}">Chưa có đơn hàng.</p>
+<nav class="pagination"><a th:if="${orders.hasPrevious()}" th:href="@{/admin/orders(page=${orders.number - 1})}">← Trang trước</a><a th:if="${orders.hasNext()}" th:href="@{/admin/orders(page=${orders.number + 1})}">Trang sau →</a></nav>
+</main></body></html>

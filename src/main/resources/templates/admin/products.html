@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sản phẩm · Quản trị</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header><main class="container"><h1>Sản phẩm</h1><nav th:replace="~{admin/navigation :: navigation}"></nav><div th:replace="~{fragments :: flash}"></div>
+<a class="button" th:href="@{/admin/products/new}">+ Thêm sản phẩm</a>
+<section class="panel" style="margin-top:20px"><div class="cart-row" th:each="product : ${products.content}">
+    <div><strong th:text="${product.name}"></strong><p class="muted" th:text="'Tồn kho: ' + ${product.stock} + (${product.active} ? ' · Đang bán' : ' · Ngừng bán')"></p></div>
+    <strong th:text="${#numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></strong>
+    <a class="text-link" th:href="@{/admin/products/{id}/edit(id=${product.id})}">Chỉnh sửa</a>
+    <form th:if="${product.active}" method="post" th:action="@{/admin/products/{id}/hide(id=${product.id})}"><input type="hidden" name="version" th:value="${product.version}"><button>Ngừng bán</button></form>
+</div><p th:if="${products.empty}">Chưa có sản phẩm.</p></section>
+<nav class="pagination"><a th:if="${products.hasPrevious()}" th:href="@{/admin/products(page=${products.number - 1})}">← Trang trước</a><a th:if="${products.hasNext()}" th:href="@{/admin/products(page=${products.number + 1})}">Trang sau →</a></nav>
+</main></body></html>

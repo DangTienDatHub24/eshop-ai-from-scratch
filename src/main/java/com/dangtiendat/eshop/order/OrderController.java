@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.security.Principal;
 import java.util.UUID;
 
@@ -50,5 +51,11 @@ public class OrderController {
     @GetMapping("/orders/{id}")
     public String detail(@PathVariable Long id, Principal principal, Model model) {
         model.addAttribute("order", orders.detail(principal.getName(), id)); return "order";
+    }
+    @PostMapping("/orders/{id}/cancel")
+    public String cancel(@PathVariable Long id, Principal principal, RedirectAttributes flash) {
+        try { orders.cancelMine(principal.getName(), id); flash.addFlashAttribute("message", "Đã hủy đơn hàng và hoàn tồn kho"); }
+        catch (ResponseStatusException invalid) { flash.addFlashAttribute("message", invalid.getReason()); }
+        return "redirect:/orders/" + id;
     }
 }

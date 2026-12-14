@@ -48,4 +48,9 @@ public class Product {
         if (quantity < 1) throw new IllegalArgumentException("Invalid quantity");
         stock = Math.addExact(stock, quantity);
     }
+    public void revise(String name, String description, BigDecimal price, int stock, Category category, boolean active) {
+        this.name = name; this.description = description; this.price = price;
+        this.stock = stock; this.category = category; this.active = active;
+    }
+    public void deactivate() { active = false; }
 }

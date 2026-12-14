@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chi tiết đơn · eShop</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
 <body><header th:replace="~{fragments :: header}"></header><main class="container"><h1 th:text="'Đơn hàng #' + ${order.id}"></h1><section class="panel">
-<p class="notice" th:text="${order.status.label}"></p><p th:text="${order.recipient} + ' · ' + ${order.phone}"></p><p th:text="${order.address}"></p>
+<div th:replace="~{fragments :: flash}"></div><p class="notice" th:text="${order.status.label}"></p><p th:text="${order.recipient} + ' · ' + ${order.phone}"></p><p th:text="${order.address}"></p>
+<form th:if="${order.status.name() == 'PENDING'}" method="post" th:action="@{/orders/{id}/cancel(id=${order.id})}"><button>Hủy đơn hàng</button></form>
 <div class="cart-row" th:each="line : ${order.items}"><span th:text="${line.name} + ' × ' + ${line.quantity}"></span><strong th:text="${#numbers.formatDecimal(line.subtotal, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></strong></div>
 <p class="price" th:text="'Tổng thanh toán COD: ' + ${#numbers.formatDecimal(order.total, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></p>
 <a class="text-link" th:href="@{/orders}">← Đơn hàng của tôi</a></section></main></body></html>
